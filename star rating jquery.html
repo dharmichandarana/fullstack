@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Star Rating</title>
+  <style>
+    .star {
+      font-size: 40px;
+      color: lightgray;
+    }
+    .selected {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Dharmi</h2>
+  <div id="dharmi">
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+  <p id="result1">Your Rating: 0</p><br>
+
+  <h2>Aman</h2>
+  <div id="aman">
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+  <p id="result2">Your Rating: 0</p>
+
+  <script>
+    function makeRating(divId, resultId) {
+      let stars = document.querySelectorAll("#" + divId + " .star");
+      stars.forEach((star, index) => {
+        star.onclick = () => {
+          // reset all stars
+          stars.forEach(s => s.classList.remove("selected"));
+          // highlight stars up to clicked one
+          for (let i = 0; i <= index; i++) {
+            stars[i].classList.add("selected");
+          }
+          // show result
+          document.getElementById(resultId).innerText = "Your Rating: " + (index + 1);
+        };
+      });
+    }
+
+    // apply for both
+    makeRating("dharmi", "result1");
+    makeRating("aman", "result2");
+  </script>
+
+</body>
+</html>
